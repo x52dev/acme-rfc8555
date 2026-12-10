@@ -1,11 +1,12 @@
 use std::time::Duration;
 
 use acme::{Directory, DirectoryUrl, create_p256_key};
-use actix_files::Files;
+use actix_files::{Files, HiddenFilesPolicy};
 use actix_web::{App, HttpServer, middleware::Logger};
 use tokio::fs;
 
-const CHALLENGE_DIR: &str = "./acme-challenges";
+const WEB_ROOT: &str = "./acme-challenges";
+const CHALLENGE_DIR: &str = ".well-known/acme-challenge";
 const CERTIFICATE_DIR: &str = "./acme-certificates";
 
 const DOMAINS: &[&str] = &["example.org"];
@@ -17,7 +18,8 @@ async fn main() -> eyre::Result<()> {
     env_logger::init_from_env(env_logger::Env::new().default_filter_or("info"));
 
     log::info!("ensuring challenge dir exists");
-    fs::create_dir_all(CHALLENGE_DIR)
+    let challenge_dir = format!("{WEB_ROOT}/{CHALLENGE_DIR}");
+    fs::create_dir_all(&challenge_dir)
         .await
         .expect("should be able to create challenge directory");
 
@@ -30,7 +32,12 @@ async fn main() -> eyre::Result<()> {
     let srv = HttpServer::new(|| {
         App::new()
             .wrap(Logger::default().log_target("acme_http_server"))
-            .service(Files::new("/.well-known/acme-challenge", CHALLENGE_DIR).show_files_listing())
+            .service(
+                Files::new("/", WEB_ROOT)
+                    .hidden_files_policy(HiddenFilesPolicy::AllowWellKnown)
+                    .path_filter(|path, _| path.starts_with(CHALLENGE_DIR))
+                    .show_files_listing(),
+            )
     })
     .bind(("0.0.0.0", 80))?
     .workers(1)
@@ -85,7 +92,7 @@ async fn main() -> eyre::Result<()> {
 
             // The token is the filename.
             let token = http_challenge.http_token();
-            let path = format!("{CHALLENGE_DIR}/{token}");
+            let path = format!("{challenge_dir}/{token}");
 
             // The proof is the contents of the file.
             let proof = http_challenge.http_proof()?;
