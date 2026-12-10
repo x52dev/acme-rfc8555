@@ -68,9 +68,9 @@ dependencies = [
 
 [[package]]
 name = "actix-files"
-version = "0.7.5"
+version = "0.7.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "35587505432a51eb52536fbf86c89d57a3ebe792f3eb1d94e01da0b917aa07bc"
+checksum = "e13b5c77cb40f0d4a330cf1e7fb3b1af30454beb2e4b50f89bf8e83bc4d24a48"
 dependencies = [
  "actix-http",
  "actix-service",
@@ -81,6 +81,7 @@ dependencies = [
  "derive_more",
  "futures-core",
  "http-range",
+ "impl-more",
  "log",
  "mime",
  "mime_guess",
