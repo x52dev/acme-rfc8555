@@ -61,7 +61,7 @@ jobs:
         wait: rust
 
       - name: Install cargo-nextest
-        uses: taiki-e/install-action@v2.91.1
+        uses: taiki-e/install-action@v2.91.5
         with:
           tool: cargo-nextest
 
