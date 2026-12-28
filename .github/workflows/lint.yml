@@ -44,7 +44,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Rust
-        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         with:
           components: rustfmt
 
@@ -64,7 +64,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Rust
-        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         with:
           components: clippy
 
@@ -83,7 +83,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Rust
-        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         with:
           components: rust-docs
 
@@ -114,7 +114,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Rust
-        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
 
       - name: Install cargo-deny
         uses: taiki-e/install-action@v2.91.1
