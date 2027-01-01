@@ -209,7 +209,12 @@ fn acme_tls_server_config(
     // save rcgen cert for inspection
     std::fs::write("acme-certificates/tls-alpn-cert.pem", cert.pem())?;
 
-    let server_config = rustls::ServerConfig::builder().with_no_client_auth();
+    let provider = rustls::crypto::CryptoProvider::get_default()
+        .ok_or_else(|| eyre!("No rustls crypto provider installed"))?;
+
+    let server_config = rustls::ServerConfig::builder_with_provider(Arc::clone(provider))
+        .with_safe_default_protocol_versions()?
+        .with_no_client_auth();
 
     // construct certified key manually since rustls webpki doesn't understand
     // the critical ACME identifier extension required for the certificate
