@@ -100,7 +100,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: x52dev/actions/cargo-workspace-check-external-types@8dc0274800321d780097bc9b3b1ffa9f8dfb1e8b
+      - uses: x52dev/actions/cargo-workspace-check-external-types@39d4f38a5c8e3434f90d145aa25e62e41eca3c62
         with:
           all-features: true
 
